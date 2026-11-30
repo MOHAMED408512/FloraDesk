@@ -18,7 +18,7 @@
 <main class="px-4 pb-4">
 
 
-    
+
 <!-- KPI (références, quantité totale, valeur du stock) -->
 
     <section aria-label="Indicateurs du stock" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
@@ -34,6 +34,31 @@
             <h2 class="font-bold">Valeur du stock</h2>
             <p id="valeurDeStock" class="text-2xl text-green-700">0 DH</p>
         </div>
+    </section>
+
+
+
+
+
+     <!-- weather -->
+    <section class="bg-white p-4 rounded mb-4">
+        <h2 class="text-lg font-bold mb-2">Météo de la pépinière</h2>
+
+        <form id="weatherForm" class="flex flex-wrap gap-2">
+     <select id="cityInput" aria-label="Ville" class="p-2 rounded border">
+      <option value="Rabat">Rabat</option>
+      <option value="Youssoufia">Youssoufia</option>
+      <option value="Nador">Nador</option>
+      <option value="Safi">Safi</option>
+      <option value="Casablanca">Casablanca</option>
+      <option value="Agadir">Agadir</option>
+      <option value="Marrakech">Marrakech</option>
+      <option value="Meknès">Meknès</option>
+     </select>
+     <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Chercher</button>
+     </form>
+
+        <div id="weatherResult" class="mt-2"></div>
     </section>
 </main>
 
