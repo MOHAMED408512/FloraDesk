@@ -60,6 +60,58 @@
 
         <div id="weatherResult" class="mt-2"></div>
     </section>
+
+
+
+
+
+
+    <div class="grid md:grid-cols-2 gap-4">
+
+        <!-- form add / edit -->
+<form id="plantForm" class="bg-white p-4 rounded h-fit flex flex-col gap-2">         
+       <h2 id="formTitle" class="text-lg font-bold">Ajouter une plante</h2>
+
+            <input id="name" type="text" aria-label="Nom" placeholder="Nom" class="p-2 rounded border">
+            <p id="error-name" class="text-red-600 text-sm"></p>
+
+            <input id="scientificName" type="text" aria-label="Nom scientifique" placeholder="Nom scientifique (optionnel)" class="p-2 rounded border">
+
+            <select id="category" aria-label="Catégorie" class="p-2 rounded border">
+                <option value="">Choisir la catégorie</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+                <option value="Succulente">Succulente</option>
+            </select>
+            <p id="error-category" class="text-red-600 text-sm"></p>
+
+            <select id="exposition" aria-label="Exposition" class="p-2 rounded border">
+                <option value="">Choisir l'exposition</option>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+                <option value="Lumière indirecte">Lumière indirecte</option>
+            </select>
+            <p id="error-exposition" class="text-red-600 text-sm"></p>
+
+            <input id="quantity" type="number" aria-label="Quantité" placeholder="Quantité" class="p-2 rounded border">
+              <p id="error-quantity" class="text-red-600 text-sm"></p>
+
+            <input id="price" type="number" step="0.01" aria-label="Prix en DH" placeholder="Prix unitaire (DH)" class="p-2 rounded border">
+                <p id="error-price" class="text-red-600 text-sm"></p>
+
+            <input id="image" type="text" aria-label="URL de l'image" placeholder="URL de l'image (optionnel)" class="p-2 rounded border">
+               <p id="error-image" class="text-red-600 text-sm"></p>
+
+
+
+ <button type="submit" id="submitButton" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Ajouter</button>
+ <button type="button" id="cancelButton" class="hidden bg-gray-500 text-white px-4 py-2 rounded font-bold">Annuler</button>
+</form>
+
+    </div>
 </main>
 
 
