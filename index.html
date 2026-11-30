@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
- <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
 </head>
 <body class="bg-green-100">
-
-
 
 <header class="bg-green-300 p-5 mb-4 rounded">
     <h1 class="text-xl font-bold text-green-800">FloraDesk</h1>
@@ -19,18 +16,27 @@
 
 
 
-<!-- KPI (références, quantité totale, valeur du stock) -->
-
+    
+                <!-- KPI (REFERENCES, QUANTITE TOTALE, VALEUR DU STOCK) -->
     <section aria-label="Indicateurs du stock" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <div class="bg-white p-4 rounded">
             <h2 class="font-bold">Références</h2>
-            <p id="references" class="text-2xl text-green-700">0</p>
+         <p id="references" class="text-2xl text-green-700">0</p>
         </div>
+
+
+
+                             <!-- Quantite totale -->
         <div class="bg-white p-4 rounded">
             <h2 class="font-bold">Quantité totale</h2>
             <p id="quantiteTotale" class="text-2xl text-green-700">0</p>
         </div>
-        <div class="bg-white p-4 rounded">
+
+
+
+
+                             <!-- Valeur du stock -->
+       <div class="bg-white p-4 rounded">
             <h2 class="font-bold">Valeur du stock</h2>
             <p id="valeurDeStock" class="text-2xl text-green-700">0 DH</p>
         </div>
@@ -40,147 +46,151 @@
 
 
 
-     <!-- weather of cities  -->
-    <section class="bg-white p-4 rounded mb-4">
-        <h2 class="text-lg font-bold mb-2">Météo de la pépinière</h2>
+                               <!-- 3 columns : weather and form= 1, inventory = 2 -->
+    <div class="grid md:grid-cols-3 gap-4">
 
-        <form id="weatherForm" class="flex flex-wrap gap-2">
-     <select id="cityInput" aria-label="Ville" class="p-2 rounded border">
-      <option value="Rabat">Rabat</option>
-      <option value="Youssoufia">Youssoufia</option>
-      <option value="Nador">Nador</option>
-      <option value="Safi">Safi</option>
-      <option value="Casablanca">Casablanca</option>
-      <option value="Agadir">Agadir</option>
-      <option value="Marrakech">Marrakech</option>
-      <option value="Meknès">Meknès</option>
-     </select>
-     <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Chercher</button>
-     </form>
+                                         <!-- left column  -->
+        <div class="grid gap-4 h-fit">
 
-        <div id="weatherResult" class="mt-2"></div>
-    </section>
+            <!-- weather of cities -->
+            <section class="bg-white p-4 rounded">
+                <h2 class="text-lg font-bold mb-2">Météo de la pépinière</h2>
 
 
 
 
+                <form id="weatherForm" class="grid grid-cols-2 gap-2">
+                    <select id="cityInput" aria-label="Ville" class="p-2 rounded border">
+                        <option value="Rabat">Rabat</option>
+                        <option value="Youssoufia">Youssoufia</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Safi">Safi</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Meknès">Meknès</option>
+                    </select>
+                    <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Chercher</button>
+                </form>
 
-
-    <div class="grid md:grid-cols-2 gap-4">
-
-        <!-- form add / edit -->
-<form id="plantForm" class="bg-white p-4 rounded h-fit flex flex-col gap-2">         
-       <h2 id="formTitle" class="text-lg font-bold">Ajouter une plante</h2>
-
-            <input id="name" type="text" aria-label="Nom" placeholder="Nom" class="p-2 rounded border">
-            <p id="error-name" class="text-red-600 text-sm"></p>
-
-            <input id="scientificName" type="text" aria-label="Nom scientifique" placeholder="Nom scientifique (optionnel)" class="p-2 rounded border">
-
-            <select id="category" aria-label="Catégorie" class="p-2 rounded border">
-            <option value="">Choisir la catégorie</option>
-             <option value="Arbre fruitier">Arbre fruitier</option>
-            <option value="Aromatique">Aromatique</option>
-            <option value="Plante d'intérieur">Plante d'intérieur</option>
-            <option value="Plante ornementale">Plante ornementale</option>
-            <option value="Succulente">Succulente</option>
-            </select>
-            <p id="error-category" class="text-red-600 text-sm"></p>
+                <div id="weatherResult" class="mt-2"></div>
+            </section>
 
 
 
+                                   <!-- form add / edit -->
+            <form id="plantForm" class="bg-white p-4 rounded grid gap-2">
+                <h2 id="formTitle" class="text-lg font-bold">Ajouter une plante</h2>
 
 
 
-
-
-     <select id="exposition" aria-label="Exposition" class="p-2 rounded border">
-<option value="">Choisir l'exposition</option>
-<option value="Plein soleil">Plein soleil</option>
-<option value="Mi-ombre">Mi-ombre</option>
-<option value="Ombre">Ombre</option>
-<option value="Lumière indirecte">Lumière indirecte</option>
-      </select>
-
-      <p id="error-exposition" class="text-red-600 text-sm"></p>
-
-
-
-
-<input id="quantity" type="number" aria-label="Quantité" placeholder="Quantité" class="p-2 rounded border">
-<p id="error-quantity" class="text-red-600 text-sm"></p>
-
-<input id="price" type="number" step="0.01" aria-label="Prix en DH" placeholder="Prix unitaire (DH)" class="p-2 rounded border">
-<p id="error-price" class="text-red-600 text-sm"></p>
-
-<input id="image" type="text" aria-label="URL de l'image" placeholder="URL de l'image (optionnel)" class="p-2 rounded border">
-<p id="error-image" class="text-red-600 text-sm"></p>
-
-
-
-<button type="submit" id="submitButton" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Ajouter</button>
- <button type="button" id="cancelButton" class="hidden bg-gray-500 text-white px-4 py-2 rounded font-bold">Annuler</button>
-</form>
-
+                                    <!-- nom de la plante -->
+                <input id="name" type="text" aria-label="Nom" placeholder="Nom" class="p-2 rounded border">
+                <p id="error-name" class="text-red-600 text-sm"></p>
  
+                                <!-- nom scientifique (optionnel) -->
+                <input id="scientificName" type="text" aria-label="Nom scientifique" placeholder="Nom scientifique (optionnel)" class="p-2 rounded border">
+
+                                       <!-- categorie -->
+                <select id="category" aria-label="Catégorie" class="p-2 rounded border">
+                <option value="">Choisir la catégorie</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+                <option value="Succulente">Succulente</option>
+                </select>
+                <p id="error-category" class="text-red-600 text-sm"></p>
 
 
 
 
 
+                                         <!-- exposition -->
+                <select id="exposition" aria-label="Exposition" class="p-2 rounded border">
+                    <option value="">Choisir l'exposition</option>
+                    <option value="Plein soleil">Plein soleil</option>
+                    <option value="Mi-ombre">Mi-ombre</option>
+                    <option value="Ombre">Ombre</option>
+                    <option value="Lumière indirecte">Lumière indirecte</option>
+                </select>
+                <p id="error-exposition" class="text-red-600 text-sm"></p>
 
 
 
 
-    <!-- plants list search and sort (trier) -->
-<section>
-<h2 class="text-lg font-bold mb-2">Inventaire</h2>
-
-
-<div class="flex flex-wrap gap-2 mb-4">
-<input id="searchInput" type="text" aria-label="Rechercher" placeholder="Rechercher..." class="p-2 rounded bg-white">
-
-<select id="categoryFilter" aria-label="Catégorie" class="p-2 rounded bg-white">
-<option value="all">Toutes les catégories</option>
-<option value="Arbre fruitier">Arbre fruitier</option>
-<option value="Aromatique">Aromatique</option>
-<option value="Plante d'intérieur">Plante d'intérieur</option>
-<option value="Plante ornementale">Plante ornementale</option>
-<option value="Succulente">Succulente</option>
-</select>
+                                     <!-- quantite -->
+                <input id="quantity" type="number" aria-label="Quantité" placeholder="Quantité" class="p-2 rounded border">
+                <p id="error-quantity" class="text-red-600 text-sm"></p>
 
 
 
+                                           <!-- prix -->
+                <input id="price" type="number" step="0.01" aria-label="Prix en DH" placeholder="Prix unitaire (DH)" class="p-2 rounded border">
+                <p id="error-price" class="text-red-600 text-sm"></p>
 
+                                              <!-- url de l'image (optionnel) -->
+                <input id="image" type="text" aria-label="URL de l'image" placeholder="URL de l'image (optionnel)" class="p-2 rounded border">
+                <p id="error-image" class="text-red-600 text-sm"></p>
 
-
-<select id="sortSelect" aria-label="Trier" class="p-2 rounded bg-white">
-<option value="name-asc">Nom (A-Z)</option>
-<option value="name-desc">Nom (Z-A)</option>
-
-<option value="price-asc">Prix croissant</option>
-<option value="price-desc">Prix décroissant</option>
-<option value="quantity-asc">Quantité croissante</option>
-<option value="quantity-desc">Quantité décroissante</option>
-</select>
-</div>
-
-            <!-- loading, error or empty message (filled by JS) -->
-            <div id="listMessage"   class="font-bold mb-2"></div>
-
-            <!-- cards (created by JS) -->
-            <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-
-
-
-        </section>
+                <!-- buttons -->
+                <button type="submit" id="submitButton" class="bg-green-700 text-white px-4 py-2 rounded font-bold">Ajouter</button>
+                <button type="button" id="cancelButton" class="hidden bg-gray-500 text-white px-4 py-2 rounded font-bold">Annuler</button>
+            </form>
 
         </div>
+
+
+
+
+
+
+                                        <!-- inventory (right) -->
+<section class="bg-white p-4 rounded h-fit md:col-span-2">
+            <h2 class="text-lg font-bold mb-1">Inventaire</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-1">
+                <!-- search -->
+                <input id="searchInput" type="text" aria-label="Rechercher" placeholder="Rechercher..." class="p-2 rounded border">
+
+
+
+
+
+                                          <!-- filter -->
+                  <select id="categoryFilter" aria-label="Catégorie" class="p-2 rounded border">
+                    <option value="all">Toutes les catégories</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                    <option value="Succulente">Succulente</option>
+                </select>
+
+
+
+                
+                <!-- sort (trier) -->
+                <select id="sortSelect" aria-label="Trier" class="p-2 rounded border">
+                    <option value="name-asc">Nom (A-Z)</option>
+                    <option value="name-desc">Nom (Z-A)</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="quantity-asc">Quantité croissante</option>
+                    <option value="quantity-desc">Quantité décroissante</option>
+                </select>
+            </div>
+
+            <!-- loading, error or empty message (filled by JS) -->
+            <div id="listMessage" class="font-bold mb-2"></div>
+
+            <!-- cards (created by JS) -->
+            <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+    </div>
 </main>
 
-
-
 <script type="module" src="./js/main.js"></script>
-    
 </body>
 </html>
