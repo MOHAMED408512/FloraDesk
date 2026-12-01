@@ -1,7 +1,7 @@
 import { getPlants } from "./api.js";
 import { showAllPlantsCards } from "./afficherCartes.js";
 import { showKpis } from "./kpi.js";
-import { validerAjoutPlant } from "./validation.js";
+import { validerAjoutPlant } from "./validationForm.js";
 
 const listMessage = document.getElementById("listMessage")
 
@@ -34,6 +34,27 @@ start()
 const formDajout = document.getElementById("plantAjoutFormulaire")
 
 
+// recupering the errors in index
+const errorName = document.getElementById("error-name")
+const errorCategory = document.getElementById("error-category")
+const errorExposition = document.getElementById("error-exposition")
+const errorQuantity = document.getElementById("error-quantity")
+const errorPrice = document.getElementById("error-price")
+const errorImage = document.getElementById("error-image")
+
+function showErrors(errors) {
+
+    errorName.textContent = errors.name || ""
+    errorCategory.textContent =errors.category || ""
+    errorExposition.textContent = errors.exposition || ""
+    errorQuantity.textContent = errors.quantity || ""
+    errorPrice.textContent = errors.price || ""
+    errorImage.textContent = errors.image || ""
+}
+
+
+
+
 formDajout.addEventListener("submit", function (event) {
     event.preventDefault()
 
@@ -47,4 +68,4 @@ formDajout.addEventListener("submit", function (event) {
     }
 
     const errors = validerAjoutPlant(informations)
-    console.log(errors)})
+  showErrors(errors)})
