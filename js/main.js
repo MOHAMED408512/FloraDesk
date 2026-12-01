@@ -141,6 +141,7 @@ plantsContainer.addEventListener("click", (e)=> {
     allPlants = allPlants.filter(plant => plant.id !== deletedId)
     showAllPlantsCards(allPlants)
     showKpis(allPlants)
+    alert("Plante supprimee avec succes")
 
 
 })
