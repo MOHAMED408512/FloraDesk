@@ -1,6 +1,7 @@
  export function validerAjoutPlant (informations) {
 
-    const errors ={}
+    const errors ={}  
+
 
     let regexName=/^[A-Za-z][A-Za-z]{1,39}$/
     if (!regexName.test(informations.name)) {
@@ -17,6 +18,7 @@
         errors.exposition = "Choisissez une exposition"
     }
 
+    
     if (!/^\d+$/.test(informations.quantity)) {
         errors.quantity = "Quantité : nombre entier, 0 ou plus"
     }
