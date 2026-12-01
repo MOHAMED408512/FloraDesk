@@ -8,7 +8,6 @@ function createCard(plant) {
         `
     }
 
-    
     return `<div class="bg-green-50 border rounded p-3">
             <img src="${plant.image}" alt="${plant.name}" class="w-full h-40 object-cover rounded">
             <h3 class="font-bold">${plant.name}</h3>
@@ -22,3 +21,9 @@ function createCard(plant) {
     `
 }
 
+// showing all the cards in the page
+
+export function showAllCards(plants) {
+    const plantsContainer = document.getElementById("plantsContainer")
+    plantsContainer.innerHTML = plants.map(createCard).join("")
+}
