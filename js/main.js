@@ -74,14 +74,30 @@ formDajout.addEventListener("submit", function (event) {
         image: document.getElementById("image").value.trim()
     }
 
+
+
+
     const errors = validerAjoutPlant(informations)
   showErrors(errors)
 
 
+
+
+//   if errors
 if (errors.name || errors.category || errors.exposition || errors.quantity || errors.price || errors.image) {
         return }
 
+
+        // add the plant
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
+// give the plant an id
+informations.id = Date.now()
 allPlants.unshift(informations)
-showAllPlantsCards(allPlants)})
+
+showAllPlantsCards(allPlants)
+
+// kpi modifier when ajouter
+showKpis(allPlants)
+// form dajout gonna reset 
+formDajout.reset()})
