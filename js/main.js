@@ -91,8 +91,11 @@ if (errors.name || errors.category || errors.exposition || errors.quantity || er
         // add the plant
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
-// give the plant an id
-informations.id = Date.now()
+
+// give the plant an id  
+// button gives back the id as text, so new ids must be text too like "plt-001" in  plants.JSON
+informations.id = String(Date.now())
+
 allPlants.unshift(informations)
 
 showAllPlantsCards(allPlants)

@@ -1,10 +1,10 @@
 // // create the HTML of one card
 
 function createCard(plant) {
-    let badge = ""
+    let badgeStockCritique = ""
 
     if(plant.quantity <= 5) {
-        badge = `<p class="bg-red-600 text-white p-1 rounded text-center">Stock critique !</p>
+        badgeStockCritique = `<p class="bg-red-600 text-white p-1 rounded text-center">Stock critique !</p>
         `
     }
 
@@ -16,7 +16,9 @@ function createCard(plant) {
             <p>Exposition : ${plant.exposition}</p>
             <p>Quantité : ${plant.quantity}</p>
             <p>Prix : ${plant.price} DH</p>
-            ${badge}
+            ${badgeStockCritique}
+            <button data-delete ="${plant.id}" class ="bg-red-600 text-white px-3 py-1 mt-3 rounded font-bold">Supprimer</button>
+
         </div>
     `
 }
