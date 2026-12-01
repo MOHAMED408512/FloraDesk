@@ -23,7 +23,7 @@ function createCard(plant) {
 
 // showing all the cards in the page
 
-export function showAllCards(plants) {
+export function showAllPlantsCards(plants) {
     const plantsContainer = document.getElementById("plantsContainer")
     plantsContainer.innerHTML = plants.map(createCard).join("")
 }

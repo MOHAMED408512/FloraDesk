@@ -1,4 +1,6 @@
-import { getPlants } from "./api";
+import { getPlants } from "./api.js";
+import { showAllPlantsCards } from "./afficherCartes.js";
+
 
 const listMessage = document.getElementById("listMessage")
 
@@ -10,7 +12,7 @@ async function start(){
     try {
         allPlants = await getPlants()
         listMessage.textContent = ""
-        console.log(allPlants)
+        showAllPlantsCards(allPlants)
 
 
     }catch (error) {
