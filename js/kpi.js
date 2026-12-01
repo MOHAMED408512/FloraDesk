@@ -33,5 +33,5 @@ references.textContent =inStock.length
 quantiteTotale.textContent = totalQuantite
 valeurDeStock.textContent =totalValeurDeStock + " DH"
 
-
+ 
 }
