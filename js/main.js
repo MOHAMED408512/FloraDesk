@@ -88,7 +88,14 @@ if (errors.name || errors.category || errors.exposition || errors.quantity || er
         return }
 
 
-        // add the plant
+
+
+
+
+
+
+
+                   // ADD the plant
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
 
@@ -103,4 +110,37 @@ showAllPlantsCards(allPlants)
 // kpi modifier when ajouter
 showKpis(allPlants)
 // form dajout gonna reset 
-formDajout.reset()})
+formDajout.reset()
+alert("Plante ajoutee avec succes")
+})
+
+
+
+
+
+
+// // DELETE 
+
+const plantsContainer = document.getElementById("plantsContainer")
+
+plantsContainer.addEventListener("click", (e)=> {
+    const deleteButton = e.target.closest("[data-delete]")
+
+    if(!deleteButton) {
+        return 
+    }
+
+    const deletedId = deleteButton.dataset.delete
+
+    if(!confirm("Supprimer cette plante ?")) {
+        return
+    
+    }
+
+
+    allPlants = allPlants.filter(plant => plant.id !== deletedId)
+    showAllPlantsCards(allPlants)
+    showKpis(allPlants)
+
+
+})
