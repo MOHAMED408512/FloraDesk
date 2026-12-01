@@ -5,7 +5,11 @@ import { validerAjoutPlant } from "./validationForm.js";
 
 const listMessage = document.getElementById("listMessage")
 
+
+
 let allPlants = []
+
+
 
 async function start(){
     listMessage.textContent = "Chargement...."
@@ -60,6 +64,9 @@ formDajout.addEventListener("submit", function (event) {
 
     const informations = {
      name: document.getElementById("name").value.trim(),
+
+     scientificName: document.getElementById("scientificName").value.trim(),
+
         category: document.getElementById("category").value,
       exposition: document.getElementById("exposition").value,
         quantity: document.getElementById("quantity").value.trim(),
@@ -68,4 +75,13 @@ formDajout.addEventListener("submit", function (event) {
     }
 
     const errors = validerAjoutPlant(informations)
-  showErrors(errors)})
+  showErrors(errors)
+
+
+if (errors.name || errors.category || errors.exposition || errors.quantity || errors.price || errors.image) {
+        return }
+
+informations.quantity = Number(informations.quantity)
+informations.price = Number(informations.price)
+allPlants.unshift(informations)
+showAllPlantsCards(allPlants)})
