@@ -1,8 +1,7 @@
 import { getPlants } from "./api.js";
 import { showAllPlantsCards } from "./afficherCartes.js";
 import { showKpis } from "./kpi.js";
-
-
+import { validerAjoutPlant } from "./validation.js";
 
 const listMessage = document.getElementById("listMessage")
 
@@ -27,3 +26,25 @@ async function start(){
 
 }
 start()
+
+
+
+
+
+const formDajout = document.getElementById("plantAjoutFormulaire")
+
+
+formDajout.addEventListener("submit", function (event) {
+    event.preventDefault()
+
+    const informations = {
+     name: document.getElementById("name").value.trim(),
+        category: document.getElementById("category").value,
+      exposition: document.getElementById("exposition").value,
+        quantity: document.getElementById("quantity").value.trim(),
+        price: document.getElementById("price").value.trim(),
+        image: document.getElementById("image").value.trim()
+    }
+
+    const errors = validerAjoutPlant(informations)
+    console.log(errors)})
