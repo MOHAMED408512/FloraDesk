@@ -18,7 +18,8 @@ function createCard(plant) {
             <p>Prix : ${plant.price} DH</p>
             ${badgeStockCritique}
             <button data-delete ="${plant.id}" class ="bg-red-600 text-white px-3 py-1 mt-3 rounded font-bold">Supprimer</button>
-
+            <button data-modifier = ${plant.id}" class ="bg-green-600 text-white px-3 py-1 mt-3 rounded font-bold">Modifier</button>
+            
         </div>
     `
 }
