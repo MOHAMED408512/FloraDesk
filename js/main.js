@@ -2,6 +2,7 @@ import { getPlants } from "./api.js";
 import { showAllPlantsCards } from "./afficherCartes.js";
 import { showKpis } from "./kpi.js";
 import { validerAjoutPlant } from "./validationForm.js";
+import { filterPlants, sortPlants } from "./filter.js";
 
 const listMessage = document.getElementById("listMessage")
 
@@ -231,3 +232,26 @@ const cancelButton = document.getElementById("cancelButton")
     cancelButton.classList.add("hidden")
             }
           cancelButton.addEventListener("click", resetForm)  
+
+
+
+                     // filter and sort select  
+
+ // 1. find the three elements in the page
+const searchInput = document.getElementById("searchInput")
+const categoryFilter = document.getElementById("categoryFilter")
+const sortSelect = document.getElementById("sortSelect")
+
+// 2. the function that updates the cards
+function updatePage() {
+const filtered = filterPlants(allPlants, searchInput.value, categoryFilter.value)
+const sorted = sortPlants(filtered, sortSelect.value)
+showAllPlantsCards(sorted)
+}
+
+
+
+// 3. call it when the user types or chooses something
+searchInput.addEventListener("input", updatePage)
+categoryFilter.addEventListener("change", updatePage)
+sortSelect.addEventListener("change", updatePage)                                       
