@@ -10,6 +10,7 @@ const listMessage = document.getElementById("listMessage")
 let allPlants = []
 
 
+let modifierId = null
 
 async function start(){
     listMessage.textContent = "Chargement...."
@@ -38,6 +39,7 @@ start()
 const formDajout = document.getElementById("plantAjoutFormulaire")
 
 
+
 // recupering the errors in index
 const errorName = document.getElementById("error-name")
 const errorCategory = document.getElementById("error-category")
@@ -59,8 +61,12 @@ function showErrors(errors) {
 
 
 
-formDajout.addEventListener("submit", function (event) {
-    event.preventDefault()
+
+
+
+
+formDajout.addEventListener("submit",  (e) =>{
+    e.preventDefault()
 
     const informations = {
      name: document.getElementById("name").value.trim(),
@@ -95,31 +101,43 @@ if (errors.name || errors.category || errors.exposition || errors.quantity || er
 
 
 
+
+
+
                    // ADD the plant
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
 
-// give the plant an id  
-// button gives back the id as text, so new ids must be text too like "plt-001" in  plants.JSON
-informations.id = String(Date.now())
+if (modifierId === null) {
+    // ADD
+    informations.id = String(Date.now())
+    allPlants.unshift(informations)
+    alert("Plante ajoutee avec succes")
+} else {
+    // MODIFY
+    const plant = allPlants.find(plant => plant.id === modifierId)
 
-allPlants.unshift(informations)
+    plant.name = informations.name
+    plant.scientificName = informations.scientificName
+    plant.category = informations.category
+    plant.exposition = informations.exposition
+    plant.quantity = informations.quantity
+    plant.price = informations.price
+    plant.image = informations.image
+
+    alert("Plante modifiee avec succes")
+}
 
 showAllPlantsCards(allPlants)
-
-// kpi modifier when ajouter
 showKpis(allPlants)
-// form dajout gonna reset 
-formDajout.reset()
-alert("Plante ajoutee avec succes")
-})
+resetForm()})
 
 
 
 
 
 
-// // DELETE 
+                          // // DELETE 
 
 const plantsContainer = document.getElementById("plantsContainer")
 
@@ -145,3 +163,71 @@ plantsContainer.addEventListener("click", (e)=> {
 
 
 })
+
+
+
+
+                      // // Modofier
+
+
+
+
+    const nameInput = document.getElementById("name")
+const scientificNameInput = document.getElementById("scientificName")
+const categoryInput = document.getElementById("category")
+const expositionInput = document.getElementById("exposition")
+const quantityInput = document.getElementById("quantity")
+const priceInput = document.getElementById("price")
+const imageInput = document.getElementById("image")
+
+const formTitle = document.getElementById("formTitle")
+const submitButton = document.getElementById("submitButton")
+
+const cancelButton = document.getElementById("cancelButton")
+ 
+
+             plantsContainer.addEventListener("click",  (e)=> {
+    const modifierButton = e.target.closest("[data-modifier]")
+    if (!modifierButton) {
+        return
+    }
+
+
+
+
+
+
+
+
+
+    const idModifier = modifierButton.dataset.modifier
+
+        const plantwewantModifier = allPlants.find(plant => plant.id === idModifier)
+
+    nameInput.value = plantwewantModifier.name
+    scientificNameInput.value = plantwewantModifier.scientificName
+    categoryInput.value = plantwewantModifier.category
+    expositionInput.value = plantwewantModifier.exposition
+    quantityInput.value = plantwewantModifier.quantity
+    priceInput.value = plantwewantModifier.price
+    imageInput.value = plantwewantModifier.image
+
+
+    modifierId = idModifier
+    formTitle.textContent = "Modifier la plante"
+    submitButton.textContent = "Enregistrer"
+    cancelButton.classList.remove("hidden")
+             })
+
+
+
+            //  the annuler button in modifier form
+
+            function resetForm() {
+    formDajout.reset()
+    modifierId = null
+    formTitle.textContent = "Ajouter une plante"
+    submitButton.textContent = "Ajouter"
+    cancelButton.classList.add("hidden")
+            }
+          cancelButton.addEventListener("click", resetForm)  
