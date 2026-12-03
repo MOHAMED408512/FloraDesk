@@ -4,6 +4,7 @@ import { showKpis } from "./kpi.js";
 import { validerAjoutPlant } from "./validationForm.js";
 import { filterPlants, sortPlants } from "./filter.js";
 import { getWeather } from "./api.js";
+import { savePlants , getSavedPlants } from "./localStorage.js";
 
 
 let allPlants = []
@@ -19,7 +20,15 @@ async function start(){
     listMessage.textContent = "Chargement...."
 
     try {
-        allPlants = await getPlants()
+const savedPlants = getSavedPlants()
+if (savedPlants !== null) {
+    allPlants = savedPlants
+
+// If I already saved plants use them else load plants.json
+
+}else {
+    allPlants = await getPlants()
+}
         listMessage.textContent = ""
         showAllPlantsCards(allPlants)
         showKpis(allPlants)
@@ -144,6 +153,7 @@ if (modifierId === null) {
 updatePage()
 showKpis(allPlants)
 resetForm()
+savePlants(allPlants)
 
 })
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -175,6 +185,7 @@ plantsContainer.addEventListener("click", (e)=> {
     allPlants = allPlants.filter(plant => plant.id !== deletedId)
     updatePage()
     showKpis(allPlants)
+    savePlants(allPlants)
     alert("Plante supprimee avec succes")
 
 

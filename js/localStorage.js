@@ -6,11 +6,12 @@ export function savePlants(plants){
 
 
 // get the saved plants or null if there is nothing saved)
+
 export function getSavedPlants(){
     const savedPlants = localStorage.getItem("plants")
 
 
-if ( saved === null) {
+if ( savedPlants === null) {
 return null
 }
 else {
