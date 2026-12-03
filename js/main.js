@@ -4,14 +4,15 @@ import { showKpis } from "./kpi.js";
 import { validerAjoutPlant } from "./validationForm.js";
 import { filterPlants, sortPlants } from "./filter.js";
 
-const listMessage = document.getElementById("listMessage")
-
-
 
 let allPlants = []
 
 
 let modifierId = null
+
+
+
+const listMessage = document.getElementById("listMessage")
 
 async function start(){
     listMessage.textContent = "Chargement...."
@@ -41,7 +42,8 @@ const formDajout = document.getElementById("plantAjoutFormulaire")
 
 
 
-// recupering the errors in index
+// recupering the errors in index.html
+
 const errorName = document.getElementById("error-name")
 const errorCategory = document.getElementById("error-category")
 const errorExposition = document.getElementById("error-exposition")
@@ -49,19 +51,27 @@ const errorQuantity = document.getElementById("error-quantity")
 const errorPrice = document.getElementById("error-price")
 const errorImage = document.getElementById("error-image")
 
+
+
+
+// 
 function showErrors(errors) {
 
-    errorName.textContent = errors.name || ""
-    errorCategory.textContent =errors.category || ""
-    errorExposition.textContent = errors.exposition || ""
-    errorQuantity.textContent = errors.quantity || ""
-    errorPrice.textContent = errors.price || ""
-    errorImage.textContent = errors.image || ""
+    errorName.textContent = errors.name 
+    errorCategory.textContent =errors.category 
+    errorExposition.textContent = errors.exposition 
+    errorQuantity.textContent = errors.quantity 
+    errorPrice.textContent = errors.price 
+    errorImage.textContent = errors.image 
 }
 
 
 
 
+
+
+
+// /////////////////////////////////// FORM DAJOUT RECUPERER LES INFO DES PLANTS CARTES IN THE FORM AND ADDING //////////////////////////////////
 
 
 
@@ -92,10 +102,7 @@ formDajout.addEventListener("submit",  (e) =>{
 
 //   if errors
 if (errors.name || errors.category || errors.exposition || errors.quantity || errors.price || errors.image) {
-        return }
-
-
-
+        return } 
 
 
 
@@ -129,16 +136,19 @@ if (modifierId === null) {
     alert("Plante modifiee avec succes")
 }
 
-showAllPlantsCards(allPlants)
+updatePage()
 showKpis(allPlants)
-resetForm()})
+resetForm()
+
+})
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
 
 
 
-                          // // DELETE 
+                 /////////////////////////// DELETE ////////////////////////////
 
 const plantsContainer = document.getElementById("plantsContainer")
 
@@ -158,7 +168,7 @@ plantsContainer.addEventListener("click", (e)=> {
 
 
     allPlants = allPlants.filter(plant => plant.id !== deletedId)
-    showAllPlantsCards(allPlants)
+    updatePage()
     showKpis(allPlants)
     alert("Plante supprimee avec succes")
 
@@ -192,9 +202,6 @@ const cancelButton = document.getElementById("cancelButton")
     if (!modifierButton) {
         return
     }
-
-
-
 
 
 
@@ -242,11 +249,29 @@ const searchInput = document.getElementById("searchInput")
 const categoryFilter = document.getElementById("categoryFilter")
 const sortSelect = document.getElementById("sortSelect")
 
+
+
+
+
+
+
 // 2. the function that updates the cards
 function updatePage() {
 const filtered = filterPlants(allPlants, searchInput.value, categoryFilter.value)
 const sorted = sortPlants(filtered, sortSelect.value)
 showAllPlantsCards(sorted)
+
+if (allPlants.length === 0){
+    listMessage.textContent = "L'inventaire est vide"
+
+} else if (sorted.length===0){
+    listMessage.textContent = "Aucune plante ne correspond a votre recherche"
+
+
+    // if nothing typed remove the message
+}else {
+    listMessage.textContent = ""
+}
 }
 
 
