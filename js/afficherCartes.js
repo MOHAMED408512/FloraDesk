@@ -8,17 +8,17 @@ function createCard(plant) {
         `
     }
 
-    return `<div class="bg-green-50 border rounded p-3">
-            <img src="${plant.image}" alt="${plant.name}" class="w-full h-40 object-cover rounded">
-            <h3 class="font-bold">${plant.name}</h3>
-            <p class="italic">${plant.scientificName}</p>
+    return `<div class="bg-green-50 border-1 rounded p-3 hover:opacity-90 bg-green-300">
+            <img src="${plant.image}" alt="${plant.name}" class="w-full h-40 object-cover rounded border-2">
+            <h3 class="font-bold text-green-1000 mt-2 ml-11">${plant.name} 🪴</h3>
+            <p class="italic font-semibold">${plant.scientificName}</p>
             <p>Catégorie : ${plant.category}</p>
             <p>Exposition : ${plant.exposition}</p>
             <p>Quantité : ${plant.quantity}</p>
             <p>Prix : ${plant.price} DH</p>
             ${badgeStockCritique}
-            <button data-delete ="${plant.id}" class ="bg-red-600 text-white px-3 py-1 mt-3 rounded font-bold">Supprimer</button>
-            <button data-modifier="${plant.id}" class="bg-green-600 text-white px-4 py-2 rounded font-bold">Modifier</button>            
+            <button data-delete ="${plant.id}" class ="bg-red-600 text-white px-3 py-1 mt-3 rounded font-bold hover:opacity-70">Supprimer</button>
+            <button data-modifier="${plant.id}" class="bg-green-600 text-white px-3 py-1 rounded font-bold hover:opacity-70">Modifier</button>            
         </div>
     `
 }

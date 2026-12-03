@@ -123,6 +123,10 @@ if (modifierId === null) {
     allPlants.unshift(informations)
     alert("Plante ajoutee avec succes")
 } else {
+
+
+
+    
     // MODIFY
     const plant = allPlants.find(plant => plant.id === modifierId)
 
@@ -299,6 +303,21 @@ const weatherResult = document.getElementById("weatherResult")
 
 
 
+// advide weather
+
+
+function giveAdvice(weather) {
+    if (weather.precipitation > 0) {
+        return "Risque de pluie : réduire l'arrosage extérieur"
+    }
+
+    if (weather.temperature_2m >= 30) {
+        return "Forte chaleur : surveiller l'hydratation"
+    }
+
+ return "Conditions normales : arrosage habituel"
+}
+
 //  the function that gets and shows the weather
 async function showWeather() {
 
@@ -316,11 +335,11 @@ try {
 
         // show the weather
         weatherResult.innerHTML = `
-            <p>Température : ${weather.temperature_2m} °C</p>
-            <p>Vent : ${weather.wind_speed_10m} km/h</p>
-            <p>Précipitations : ${weather.precipitation} mm</p>
-        `
-
+            <p class = "text-red-600 font-semibold hover:opacity-70">Température : ${weather.temperature_2m} °C</p>
+            <p class = "text-blue-500 font-semibold hover:opacity-70">Vent : ${weather.wind_speed_10m} km/h</p>
+            <p class = "text-sky-400 font-semibold hover:opacity-70">Précipitations : ${weather.precipitation} mm</p>
+        <p class="font-bold text-green-600"> => ${giveAdvice(weather)}</p>
+`
     } catch (error) {
                 // reseau problemee
         weatherResult.textContent = "Erreur réseau, réessayez"

@@ -23,8 +23,8 @@ const dataCities = await responseCities.json()
     if (!dataCities.results) {
 return null
 }
-    const latitude = dataCity.results[0].latitude
-    const longitude = dataCity.results[0].longitude
+    const latitude = dataCities.results[0].latitude
+    const longitude = dataCities.results[0].longitude
 
 
 
