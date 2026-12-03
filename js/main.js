@@ -3,6 +3,7 @@ import { showAllPlantsCards } from "./afficherCartes.js";
 import { showKpis } from "./kpi.js";
 import { validerAjoutPlant } from "./validationForm.js";
 import { filterPlants, sortPlants } from "./filter.js";
+import { getWeather } from "./api.js";
 
 
 let allPlants = []
@@ -279,4 +280,54 @@ if (allPlants.length === 0){
 // 3. call it when the user types or chooses something
 searchInput.addEventListener("input", updatePage)
 categoryFilter.addEventListener("change", updatePage)
-sortSelect.addEventListener("change", updatePage)                                       
+sortSelect.addEventListener("change", updatePage)  
+
+
+
+
+
+
+
+
+
+//               Weather
+
+const weatherForm = document.getElementById("weatherForm")
+const cityInput = document.getElementById("cityInput")
+const weatherResult = document.getElementById("weatherResult")
+
+
+
+
+//  the function that gets and shows the weather
+async function showWeather() {
+
+weatherResult.textContent = "Chargement..."
+
+
+try {
+    const weather = await getWeather(cityInput.value)
+// city not found
+        if (weather === null) {
+            weatherResult.textContent = "Ville introuvable"
+            return
+        }
+
+
+        // show the weather
+        weatherResult.innerHTML = `
+            <p>Température : ${weather.temperature_2m} °C</p>
+            <p>Vent : ${weather.wind_speed_10m} km/h</p>
+            <p>Précipitations : ${weather.precipitation} mm</p>
+        `
+
+    } catch (error) {
+                // reseau problemee
+        weatherResult.textContent = "Erreur réseau, réessayez"
+}}
+
+//  the event only calls it
+weatherForm.addEventListener("submit", function (e) {
+ e.preventDefault()
+    showWeather()
+})
