@@ -19,3 +19,18 @@ else {
 }
 }
 
+
+
+// save the weather of the selected city in local stoarge
+
+export function saveWeatherCity(city){
+    localStorage.setItem("city" , city)
+
+}
+
+
+// get the last city (or null if nothing saved)
+export function getSavedWeatherCity() {
+    return localStorage.getItem("city")
+}
+

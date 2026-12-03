@@ -5,7 +5,7 @@ import { validerAjoutPlant } from "./validationForm.js";
 import { filterPlants, sortPlants } from "./filter.js";
 import { getWeather } from "./api.js";
 import { savePlants , getSavedPlants } from "./localStorage.js";
-
+import { saveWeatherCity , getSavedWeatherCity } from "./localStorage.js";
 
 let allPlants = []
 
@@ -245,6 +245,8 @@ const cancelButton = document.getElementById("cancelButton")
 
 
 
+
+
             //  the annuler button in modifier form
 
             function resetForm() {
@@ -329,10 +331,14 @@ function giveAdvice(weather) {
  return "Conditions normales : arrosage habituel"
 }
 
+
+
 //  the function that gets and shows the weather
 async function showWeather() {
+saveWeatherCity(cityInput.value)
 
 weatherResult.textContent = "Chargement..."
+
 
 
 try {
@@ -361,3 +367,10 @@ weatherForm.addEventListener("submit", function (e) {
  e.preventDefault()
     showWeather()
 })
+
+
+const savedCity = getSavedWeatherCity()
+if ( savedCity !== null){
+    cityInput.value = savedCity
+    showWeather()
+}
