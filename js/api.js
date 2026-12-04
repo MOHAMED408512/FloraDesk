@@ -1,4 +1,4 @@
-export async function getPlants () {
+export async function getPlantsFromJson () {
     const response = await fetch ("./data/plants.json")
 
 if (!response.ok) {

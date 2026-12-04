@@ -13,7 +13,7 @@ function addQuantiteTotale(total , plant) {
 
 }
 
-function addValeurDuStock (total , plant){
+function addPrixDuStock (total , plant){
     return total + plant.quantity * plant.price
 
 }
@@ -23,11 +23,11 @@ function addValeurDuStock (total , plant){
 export function showKpis(plants){
     const inStock = plants.filter(plant=>plant.quantity>0)
     const totalQuantite =plants.reduce(addQuantiteTotale, 0)
-    const totalValeurDeStock = plants.reduce(addValeurDuStock,0)
+    const totalValeurDeStock = plants.reduce(addPrixDuStock,0)
 
 
 
-    // displaay reference with filter
+    // displaay references 
 
 references.textContent =inStock.length
 quantiteTotale.textContent = totalQuantite

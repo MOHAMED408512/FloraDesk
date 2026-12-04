@@ -1,4 +1,4 @@
-export function savePlants(plants){
+export function savePlantsFromLS(plants){
     //  save plants from plants.json
     localStorage.setItem("plants" , JSON.stringify(plants))
 }
@@ -7,7 +7,7 @@ export function savePlants(plants){
 
 // get the saved plants or null if there is nothing saved)
 
-export function getSavedPlants(){
+export function getSavedPlantsFromLS(){
     const savedPlants = localStorage.getItem("plants")
 
 

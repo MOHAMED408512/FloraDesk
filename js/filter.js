@@ -1,4 +1,4 @@
-export function filterPlants(plants, searchText, category) {
+export function searchEtfiltreCategoryPlants(plants, searchText, category) {
     const text = searchText.toLowerCase()
 
     const result = plants.filter(plant => {

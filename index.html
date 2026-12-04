@@ -6,18 +6,18 @@
     <title>FloraDesk</title>
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-green-100">
+<body class="bg-green-200">
 
 
 
     
-<header class="bg-green-300 p-4 mb-4 rounded flex items-center gap-3">
+<header class="flex items-center gap-3 bg-green-300 p-4 mb-4 rounded">
 
-    <img src="./media/Gemini_Generated_Image_79aux279aux279au.png"
+    <img src="./media/Logo.png"
          alt="FloraDesk logo"
          class="w-12 h-12">
 
-    <h1 class="text-xl font-bold text-green-800">FloraDesk</h1>
+    <h1 class="text-xl font-bold text-green-800 hover:underline">FloraDesk</h1>
 
 </header>
 
@@ -29,7 +29,7 @@
 
     
                 <!-- KPI (REFERENCES, QUANTITE TOTALE, VALEUR DU STOCK) -->
-    <section aria-label="Indicateurs du stock" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+    <section aria-label="Indicateurs du stock" class="grid grid-cols-3 sm:grid-cols-3 gap-4 mb-4">
         <div class="bg-white p-4 rounded">
             <h2 class="font-bold">Références</h2>
          <p id="references" class="text-2xl text-green-700">0</p>
@@ -56,12 +56,12 @@
 
 
 
+<!-- main section  -->
 
-                               <!-- 3 columns : weather and form= 1, inventory = 2 -->
-    <div class="grid md:grid-cols-3 gap-4">
+    <section class="grid md:grid-cols-3 gap-4">
 
-                                         <!-- left column  -->
-        <div class="grid gap-4 h-fit">
+                                         <!-- left column (formul dajout et meteo)  -->
+        <div class="grid grid-cols-1 gap-4 h-fit">
 
             <!-- weather of cities -->
             <section class="bg-white p-4 rounded">
@@ -90,15 +90,15 @@
 
 
                                    <!-- form add / edit -->
-            <form id="plantAjoutFormulaire" novalidate class="bg-white p-4 rounded grid gap-2">
+            <form id="plantAjoutFormulaire" novalidate class="bg-white p-4 rounded grid grid-cols-1 gap-2">
                 <h2 id="formTitle" class="text-lg font-bold">Ajouter une plante</h2>
 
 
 
-                                    <!-- nom de la plante -->
+                             <!-- nom de la plante -->
                 <input id="name" type="text" aria-label="Nom" placeholder="Nom" class="p-2 rounded border">
                 <p id="error-name" class="text-red-600 text-sm"></p>
- 
+
                                 <!-- nom scientifique (optionnel) -->
                 <input id="scientificName" type="text" aria-label="Nom scientifique" placeholder="Nom scientifique (optionnel)" class="p-2 rounded border">
 
@@ -120,10 +120,10 @@
                                          <!-- exposition -->
                 <select id="exposition" aria-label="Exposition" class="p-2 rounded border">
                     <option value="">Choisir l'exposition</option>
-                    <option value="Plein soleil">Plein soleil</option>
-                    <option value="Mi-ombre">Mi-ombre</option>
-                    <option value="Ombre">Ombre</option>
-                    <option value="Lumière indirecte">Lumière indirecte</option>
+                    <option value="Plein soleil">Plein soleil 🔆 </option>
+                    <option value="Mi-ombre">Mi-ombre 🌒</option>
+                    <option value="Ombre">Ombre 🌑</option>
+                    <option value="Lumière indirecte">Lumière indirecte 💡</option>
                 </select>
                 <p id="error-exposition" class="text-red-600 text-sm"></p>
 
@@ -159,11 +159,12 @@
 
 
 
-
-                                        <!-- inventory (right) -->
-<section class="bg-white p-4 rounded h-fit md:col-span-2">
+                                        <!-- inventaire right -->
+<section class="bg-white p-4 rounded md:col-span-2">
             <h2 class="text-lg font-bold mb-1">Inventaire</h2>
 
+
+            <!--  search and sort and filterSelect responsive with grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-1">
                 <!-- search -->
                 <input id="searchInput" type="text" aria-label="Rechercher" placeholder="Rechercher..." class="p-2 rounded border">
@@ -185,7 +186,7 @@
 
 
 
-                <!-- sort (trier) -->
+                <!-- sort -->
                 <select id="sortSelect" aria-label="Trier" class="p-2 rounded border">
                     <option value="name-asc">Nom (A-Z)</option>
                     <option value="name-desc">Nom (Z-A)</option>
@@ -201,11 +202,29 @@
 
             <!-- cards (created by JS) -->
         <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
+<div id="pagination" class="flex flex-wrap justify-center gap-2 mt-4"></div>        </section>
 
-    </div>
+    </section>
 </main>
 
+
+
+
+
+
+
+<footer class="text-center text-sm text-gray-600 py-4 mt-6">
+        <p class ="font-bold text-green-600 hover:opacity-90 hover:underline">FloraDesk - YouCode 2026</p>
+</footer>
+
+
+
+
+
 <script type="module" src="./js/main.js"></script>
+
+
 </body>
+
+
 </html>

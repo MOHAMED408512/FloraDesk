@@ -1,38 +1,44 @@
-import { getPlants } from "./api.js";
+import { getPlantsFromJson } from "./api.js";
 import { showAllPlantsCards } from "./afficherCartes.js";
 import { showKpis } from "./kpi.js";
-import { validerAjoutPlant } from "./validationForm.js";
-import { filterPlants, sortPlants } from "./filter.js";
+import { checkInfoAjouterPlant } from "./validationForm(errors).js";
+import { searchEtfiltreCategoryPlants, sortPlants } from "./filter.js";
 import { getWeather } from "./api.js";
-import { savePlants , getSavedPlants } from "./localStorage.js";
+import { savePlantsFromLS , getSavedPlantsFromLS } from "./localStorage.js";
 import { saveWeatherCity , getSavedWeatherCity } from "./localStorage.js";
+import { startPagination } from "./pagination.js";
 
 let allPlants = []
 
+// modifier id is null at first bc no plants are being modified
+let plantBeingModifierId = null
 
-let modifierId = null
 
 
 
+//  lod the plants start
 const listMessage = document.getElementById("listMessage")
 
 async function start(){
     listMessage.textContent = "Chargement...."
 
+    // get savedPlants from localStorage
     try {
-const savedPlants = getSavedPlants()
+const savedPlants = getSavedPlantsFromLS()
 if (savedPlants !== null) {
     allPlants = savedPlants
 
-// If I already saved plants use them else load plants.json
 
+
+// if there are no saved plants in local storage get plants from plants.json
 }else {
-    allPlants = await getPlants()
+    allPlants = await getPlantsFromJson()
 }
-        listMessage.textContent = ""
-        showAllPlantsCards(allPlants)
+        updateCards()
         showKpis(allPlants)
 
+
+    
 
     }catch (error) {
         listMessage.textContent = "Erreur de chargement"
@@ -42,12 +48,67 @@ if (savedPlants !== null) {
 
 
 }
-start()
 
 
 
 
 
+
+
+
+
+
+
+// updating cards FILTEr SORT SEARCH AND SHOW THE cARDS  
+
+const searchInput = document.getElementById("searchInput")
+const categoryFilter = document.getElementById("categoryFilter")
+const sortSelect = document.getElementById("sortSelect")
+
+
+
+
+
+
+
+//  the function that updates the cards after filtering or sorting ot searching
+function updateCards() {
+const saerchFilter = searchEtfiltreCategoryPlants(allPlants, searchInput.value, categoryFilter.value)
+const sortEnOrdre = sortPlants(saerchFilter, sortSelect.value)
+showAllPlantsCards(sortEnOrdre)
+
+
+// if all cards are bein deleted
+if (allPlants.length === 0){
+    listMessage.textContent = "L'inventaire est vide"
+
+} else if (sortEnOrdre.length===0){
+    listMessage.textContent = "Aucune plante ne correspond a votre recherche"
+
+
+    // if nothing typed remove the message
+}else {
+    listMessage.textContent = ""
+}
+
+startPagination()
+}
+
+
+
+//  call it when the user types or chooses something
+searchInput.addEventListener("input", updateCards)
+categoryFilter.addEventListener("change", updateCards)
+sortSelect.addEventListener("change", updateCards)  
+
+
+
+
+
+
+
+
+// formulaire dajout
 const formDajout = document.getElementById("plantAjoutFormulaire")
 
 
@@ -81,7 +142,7 @@ function showErrors(errors) {
 
 
 
-// /////////////////////////////////// FORM DAJOUT RECUPERER LES INFO DES PLANTS CARTES IN THE FORM AND ADDING //////////////////////////////////
+//////////////// FORM DAJOUT RECUPERER LES INFO DES PLANTS CARTES IN THE FORM AND ADDING
 
 
 
@@ -103,13 +164,12 @@ formDajout.addEventListener("submit",  (e) =>{
 
 
 
-
-    const errors = validerAjoutPlant(informations)
+    const errors = checkInfoAjouterPlant(informations)
   showErrors(errors)
 
 
 
-
+// If any field has an error message I stop the function with return so an invalid plant is never added or modified
 //   if errors
 if (errors.name || errors.category || errors.exposition || errors.quantity || errors.price || errors.image) {
         return } 
@@ -117,16 +177,17 @@ if (errors.name || errors.category || errors.exposition || errors.quantity || er
 
 
 
-
-
-
-
-
                    // ADD the plant
+informations.name =(informations.name)
+informations.scientificName =(informations.scientificName)
+informations.exposition =(informations.exposition)
+informations.category = (informations.category)
+informations.quantity =(informations.quantity)
+informations.image = (informations.image)
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
 
-if (modifierId === null) {
+if (plantBeingModifierId === null) {
     // ADD
     informations.id = String(Date.now())
     allPlants.unshift(informations)
@@ -136,9 +197,9 @@ if (modifierId === null) {
 
 
     
-    // MODIFY
-    const plant = allPlants.find(plant => plant.id === modifierId)
-
+    // MODIFY get the we wannt modified plant and start modifying it
+    const plant = allPlants.find(plant => plant.id === plantBeingModifierId)
+// put the thing you want to modifier
     plant.name = informations.name
     plant.scientificName = informations.scientificName
     plant.category = informations.category
@@ -150,55 +211,26 @@ if (modifierId === null) {
     alert("Plante modifiee avec succes")
 }
 
-updatePage()
-showKpis(allPlants)
+updateCards()         // update the cards with the new or modified plant
+showKpis(allPlants)   // recalculate the KPIs
 resetForm()
-savePlants(allPlants)
+savePlantsFromLS(allPlants)   // save the new list in localStorage
 
 })
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
 
 
 
-                 /////////////////////////// DELETE ////////////////////////////
+
+///////////////////////////// MODIFY a PLANT
 
 const plantsContainer = document.getElementById("plantsContainer")
 
-plantsContainer.addEventListener("click", (e)=> {
-    const deleteButton = e.target.closest("[data-delete]")
+                      // // Modifier
 
-    if(!deleteButton) {
-        return 
-    }
-
-    const deletedId = deleteButton.dataset.delete
-
-    if(!confirm("Supprimer cette plante ?")) {
-        return
-    
-    }
-
-
-    allPlants = allPlants.filter(plant => plant.id !== deletedId)
-    updatePage()
-    showKpis(allPlants)
-    savePlants(allPlants)
-    alert("Plante supprimee avec succes")
-
-
-})
-
-
-
-
-                      // // Modofier
-
-
-
-
+// getting html elements
     const nameInput = document.getElementById("name")
 const scientificNameInput = document.getElementById("scientificName")
 const categoryInput = document.getElementById("category")
@@ -208,10 +240,14 @@ const priceInput = document.getElementById("price")
 const imageInput = document.getElementById("image")
 
 const formTitle = document.getElementById("formTitle")
-const submitButton = document.getElementById("submitButton")
+const ajouterButton = document.getElementById("submitButton")
 
-const cancelButton = document.getElementById("cancelButton")
- 
+const annulerButton = document.getElementById("cancelButton")
+
+
+
+
+ // MODIFY step 1 click on Modifier to fill the form with the plant informations
 
              plantsContainer.addEventListener("click",  (e)=> {
     const modifierButton = e.target.closest("[data-modifier]")
@@ -220,13 +256,14 @@ const cancelButton = document.getElementById("cancelButton")
     }
 
 
-
-
-
-
+ // the plant of the clicked button
     const idModifier = modifierButton.dataset.modifier
-
+// find it
         const plantwewantModifier = allPlants.find(plant => plant.id === idModifier)
+
+
+
+            // put its data in the form
 
     nameInput.value = plantwewantModifier.name
     scientificNameInput.value = plantwewantModifier.scientificName
@@ -236,11 +273,11 @@ const cancelButton = document.getElementById("cancelButton")
     priceInput.value = plantwewantModifier.price
     imageInput.value = plantwewantModifier.image
 
-
-    modifierId = idModifier
+// modify mode 
+    plantBeingModifierId = idModifier
     formTitle.textContent = "Modifier la plante"
-    submitButton.textContent = "Enregistrer"
-    cancelButton.classList.remove("hidden")
+    ajouterButton.textContent = "Enregistrer"
+    annulerButton.classList.remove("hidden")
              })
 
 
@@ -251,63 +288,46 @@ const cancelButton = document.getElementById("cancelButton")
 
             function resetForm() {
     formDajout.reset()
-    modifierId = null
+    plantBeingModifierId = null
     formTitle.textContent = "Ajouter une plante"
-    submitButton.textContent = "Ajouter"
-    cancelButton.classList.add("hidden")
+    ajouterButton.textContent = "Ajouter"
+    annulerButton.classList.add("hidden")
             }
-          cancelButton.addEventListener("click", resetForm)  
+          annulerButton.addEventListener("click", resetForm)
+          
+          
+
+//////// DELETE
 
 
 
-                     // filter and sort select  
+plantsContainer.addEventListener("click", (e)=> {
+    const deleteButton = e.target.closest("[data-delete]")
 
- // 1. find the three elements in the page
-const searchInput = document.getElementById("searchInput")
-const categoryFilter = document.getElementById("categoryFilter")
-const sortSelect = document.getElementById("sortSelect")
+    if (!deleteButton) {
+        return
+    }
 
+    const deletedId = deleteButton.dataset.delete
 
+    if(!confirm("Supprimer cette plante ?")) {
+        return
+    }
 
+    allPlants = allPlants.filter(plant => plant.id !== deletedId)
+    updateCards()               // update the cards without the deleted plant
+    showKpis(allPlants)         // recalculate the KPIs
+    savePlantsFromLS(allPlants) // save the new list in localStorage
 
-
-
-
-// 2. the function that updates the cards
-function updatePage() {
-const filtered = filterPlants(allPlants, searchInput.value, categoryFilter.value)
-const sorted = sortPlants(filtered, sortSelect.value)
-showAllPlantsCards(sorted)
-
-if (allPlants.length === 0){
-    listMessage.textContent = "L'inventaire est vide"
-
-} else if (sorted.length===0){
-    listMessage.textContent = "Aucune plante ne correspond a votre recherche"
-
-
-    // if nothing typed remove the message
-}else {
-    listMessage.textContent = ""
-}
-}
-
-
-
-// 3. call it when the user types or chooses something
-searchInput.addEventListener("input", updatePage)
-categoryFilter.addEventListener("change", updatePage)
-sortSelect.addEventListener("change", updatePage)  
+    alert("Plante supprimee avec succes")
+})
 
 
 
 
 
-
-
-
-
-//               Weather
+///////weather
+               
 
 const weatherForm = document.getElementById("weatherForm")
 const cityInput = document.getElementById("cityInput")
@@ -316,7 +336,7 @@ const weatherResult = document.getElementById("weatherResult")
 
 
 
-// advide weather
+// advice weather
 
 
 function giveAdvice(weather) {
@@ -374,3 +394,7 @@ if ( savedCity !== null){
     cityInput.value = savedCity
     showWeather()
 }
+
+
+
+start()
