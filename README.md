@@ -4,7 +4,7 @@ Application web de gestion d’une pépinière : inventaire des plantes, indicat
 
 Projet réalisé à YouCode (décembre 2026) pour la soutenance croisée.
 
-- Site en ligne : [LIEN_DU_SITE_A_AJOUTER]
+- Site en ligne : [https://floradesk-nvbg.vercel.app/]
 - Tableau Jira : [https://sdhmdharrt.atlassian.net/jira/software/projects/FLOR/boards/36?filter=&groupBy=none]
 
 ## Description
