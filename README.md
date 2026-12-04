@@ -85,7 +85,7 @@ FloraDesk met tout sur une seule page : on voit les plantes, on calcule le stock
 | ---------------------------------------- | ---------------------------------------------- |
 | ![Accueil](docs/screenshots/accueil.png) | ![Formulaire](docs/screenshots/formulaire.png) |
 
-| Stock critique et pagination                           | Version mobile                         |
+| Stock critique                                         | Version mobile                         |
 | ------------------------------------------------------ | -------------------------------------- |
 | ![Stock critique](docs/screenshots/stock-critique.png) | ![Mobile](docs/screenshots/mobile.png) |
 
@@ -139,12 +139,6 @@ FloraDesk/
 8. Recharger la page : les plantes sont toujours là.
 9. Choisir une ville : la météo et le conseil s’affichent.
 10. Couper internet puis chercher la météo : « Erreur réseau, réessayez ».
-
-## Améliorations possibles
-
-- Ajouter des conseils pour le gel et le vent fort.
-- Ajouter plus de villes.
-- Mettre les données dans une vraie base de données au lieu du `localStorage`.
 
 ## Auteur
 
