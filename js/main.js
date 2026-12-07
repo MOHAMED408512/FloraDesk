@@ -154,7 +154,7 @@ formDajout.addEventListener("submit",  (e) =>{
      name: document.getElementById("name").value.trim(),
 
      scientificName: document.getElementById("scientificName").value.trim(),
-
+       watering : document.getElementById("watering").value,
         category: document.getElementById("category").value,
       exposition: document.getElementById("exposition").value,
         quantity: document.getElementById("quantity").value.trim(),
@@ -201,6 +201,7 @@ if (plantBeingModifierId === null) {
     const plant = allPlants.find(plant => plant.id === plantBeingModifierId)
 // put the thing you want to modifier
     plant.name = informations.name
+    plant.watering = informations.watering
     plant.scientificName = informations.scientificName
     plant.category = informations.category
     plant.exposition = informations.exposition
@@ -233,6 +234,7 @@ const plantsContainer = document.getElementById("plantsContainer")
 // getting html elements
     const nameInput = document.getElementById("name")
 const scientificNameInput = document.getElementById("scientificName")
+const arrosageInput = document.getElementById("watering")
 const categoryInput = document.getElementById("category")
 const expositionInput = document.getElementById("exposition")
 const quantityInput = document.getElementById("quantity")
@@ -267,6 +269,7 @@ const annulerButton = document.getElementById("cancelButton")
 
     nameInput.value = plantwewantModifier.name
     scientificNameInput.value = plantwewantModifier.scientificName
+    arrosageInput.value = plantwewantModifier.watering
     categoryInput.value = plantwewantModifier.category
     expositionInput.value = plantwewantModifier.exposition
     quantityInput.value = plantwewantModifier.quantity
@@ -274,6 +277,7 @@ const annulerButton = document.getElementById("cancelButton")
     imageInput.value = plantwewantModifier.image
 
 // modify mode 
+
     plantBeingModifierId = idModifier
     formTitle.textContent = "Modifier la plante"
     ajouterButton.textContent = "Enregistrer"

@@ -5,7 +5,7 @@ export function savePlantsFromLS(plants){
 
 
 
-// get the saved plants or null if there is nothing saved)
+// get the saved plants or null if there is nothing saved
 
 export function getSavedPlantsFromLS(){
     const savedPlants = localStorage.getItem("plants")
