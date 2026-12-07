@@ -30,7 +30,7 @@ export function saveWeatherCity(city){
 
 
 // get the last city (or null if nothing saved)
-export function getSavedWeatherCity() {
+export function getSavedLastSelectedWeatherCity() {
     return localStorage.getItem("city")
 }
 

@@ -5,13 +5,14 @@ import { checkInfoAjouterPlant } from "./validationForm(errors).js";
 import { searchEtfiltreCategoryPlants, sortPlants } from "./filter.js";
 import { getWeather } from "./api.js";
 import { savePlantsFromLS , getSavedPlantsFromLS } from "./localStorage.js";
-import { saveWeatherCity , getSavedWeatherCity } from "./localStorage.js";
+// import { saveWeatherCity , getSavedWeatherCity } from "./localStorage.js";
 import { startPagination } from "./pagination.js";
 
 let allPlants = []
 
 // modifier id is null at first bc no plants are being modified
 let plantBeingModifierId = null
+
 
 
 
@@ -24,16 +25,16 @@ async function start(){
 
     // get savedPlants from localStorage
     try {
-const savedPlants = getSavedPlantsFromLS()
-if (savedPlants !== null) {
-    allPlants = savedPlants
+const savedPlants =getSavedPlantsFromLS()
+      if (savedPlants !== null) {
+         allPlants = savedPlants
 
 
 
-// if there are no saved plants in local storage get plants from plants.json
-}else {
-    allPlants = await getPlantsFromJson()
-}
+        // if there are no saved plants in local storage get plants from plants.json
+        }else {
+            allPlants = await getPlantsFromJson()
+        }
         updateCards()
         showKpis(allPlants)
 
@@ -174,7 +175,7 @@ formDajout.addEventListener("submit",  (e) =>{
 if (errors.name || errors.category || errors.exposition || errors.quantity || errors.price || errors.image) {
         return } 
 
-
+    
 
 
                    // ADD the plant
@@ -187,12 +188,12 @@ informations.image = (informations.image)
 informations.quantity = Number(informations.quantity)
 informations.price = Number(informations.price)
 
-if (plantBeingModifierId === null) {
-    // ADD
-    informations.id = String(Date.now())
-    allPlants.unshift(informations)
-    alert("Plante ajoutee avec succes")
-} else {
+// if (plantBeingModifierId === null) {
+//     // ADD
+//     informations.id = String(Date.now())
+//     allPlants.unshift(informations)
+//     alert("Plante ajoutee avec succes")
+// } else {
 
 
 
@@ -210,7 +211,7 @@ if (plantBeingModifierId === null) {
     plant.image = informations.image
 
     alert("Plante modifiee avec succes")
-}
+// }
 
 updateCards()         // update the cards with the new or modified plant
 showKpis(allPlants)   // recalculate the KPIs
@@ -256,7 +257,12 @@ const annulerButton = document.getElementById("cancelButton")
     if (!modifierButton) {
         return
     }
-
+    errorName.textContent = ""
+    errorCategory.textContent = ""
+    errorExposition.textContent = ""
+    errorQuantity.textContent = ""
+    errorPrice.textContent = ""
+    errorImage.textContent = ""
 
  // the plant of the clicked button
     const idModifier = modifierButton.dataset.modifier
@@ -387,18 +393,20 @@ try {
 }}
 
 //  the event only calls it
-weatherForm.addEventListener("submit", function (e) {
- e.preventDefault()
-    showWeather()
-})
+// weatherForm.addEventListener("submit", function (e) {
+//  e.preventDefault()
+//     showWeather()
+// })
 
 
-const savedCity = getSavedWeatherCity()
-if ( savedCity !== null){
-    cityInput.value = savedCity
-    showWeather()
-}
+// const savedCity = getSavedWeatherCity()
+// if ( savedCity !== null){
+//     cityInput.value = savedCity
+//     showWeather()
+// }
 
 
 
 start()
+
+

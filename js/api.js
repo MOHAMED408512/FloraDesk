@@ -6,11 +6,12 @@ if (!response.ok) {
 }
 
 const data = await response.json()
-return data.plants
+return await data.plants
 }
 
 
 // api weather
+
 
 
 export async function getWeather (city){
@@ -33,7 +34,7 @@ return null
     const responseWeather = await fetch(urlWeather)
     const dataWeather = await responseWeather.json()
 
-    return dataWeather.current
+    return await dataWeather.current
 }
 
 
