@@ -8,7 +8,7 @@ const valeurDeStock = document.getElementById("valeurDeStock")
 
 function addQuantiteTotale(total , plant) {
 
-    return total+ plant.quantity
+    return total=  total+ plant.quantity
 
 
 }

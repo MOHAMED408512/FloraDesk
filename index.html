@@ -71,7 +71,7 @@
 
 
                 <form id="weatherForm" class="grid grid-cols-2 gap-2">
-                    <select id="cityInput" aria-label="Ville" class="p-2 rounded border">
+                    <select id="citySelected" aria-label="Ville" class="p-2 rounded border">
                         <option value="Rabat">Rabat</option>
                         <option value="Youssoufia">Youssoufia</option>
                         <option value="Nador">Nador</option>
@@ -89,9 +89,16 @@
 
 
 
-                                   <!-- form add / edit -->
+
+
+
+
+
+
+
+                                   <!-- form add et edit -->
             <form id="plantAjoutFormulaire" novalidate class="bg-white p-4 rounded grid grid-cols-1 gap-2">
-                <h2 id="formTitle" class="text-lg font-bold">Ajouter une plante</h2>
+                <h2 id="titreForm" class="text-lg font-bold">Ajouter une plante</h2>
 
 
 
@@ -116,10 +123,7 @@
 
 
 
-
-
-
-
+<!-- arrosage -->
 
 <select id="watering" aria-label="Catégorie" class="p-2 rounded border">
                 <option value="">Choisir l'arrosage</option>
@@ -128,12 +132,6 @@
                 <option value="Fréquent">Fréquent</option>
                 </select>
                 <p id="error-arrosage" class="text-red-600 text-sm"></p>
-
-
-
-
-            
-
 
 
 
@@ -164,6 +162,10 @@
                                               <!-- url de l'image (optionnel) -->
                 <input id="image" type="text" aria-label="URL de l'image" placeholder="URL de l'image (optionnel)" class="p-2 rounded border">
                 <p id="error-image" class="text-red-600 text-sm"></p>
+
+
+
+
 
 
 

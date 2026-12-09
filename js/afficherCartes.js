@@ -12,7 +12,7 @@ function createCard(plant) {
             <img src="${plant.image}" alt="${plant.name}" class="w-full h-40 object-cover rounded border-2">
             <h3 class="font-bold text-green-1000 mt-2 ml-11 hover:underline">~${plant.name} 🪴</h3>
             <p class="font-semibold">-${plant.scientificName}</p>
-            <p>Catégorie : <span class="text-emerald-900 font-semibold hover:underline">${plant.category}</span></p>     
+          <p>Catégorie : <span class="text-emerald-900 font-semibold hover:underline">${plant.category}</span></p>     
             <p>Arrosage :  <span class="text-emerald-900 font-semibold hover:underline">${plant.watering}</span></p>    
             <p>Exposition : <span class="text-emerald-900 font-semibold hover:underline">${plant.exposition}</span></p>
             <p>Quantité : <span class="text-emerald-900 font-semibold hover:underline">${plant.quantity}<span></p>

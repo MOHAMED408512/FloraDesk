@@ -3,7 +3,7 @@
     const errors ={}  
 
 
-    let regexName=/^[A-Za-z][A-Za-z]{1,39}$/
+    let regexName=/^[A-Za-z][A-Za-z]/
     if (!regexName.test(informations.name)) {
         errors.name = " Nouveau Nom invalide (2 à 40 lettres)"
     }
@@ -16,6 +16,10 @@
 
     if (informations.exposition === "") {
         errors.exposition = "Choisissez une exposition"
+    }
+
+    if(informations.watering === ""){
+        errors.watering ="Choisissez un arrosage"
     }
 
     

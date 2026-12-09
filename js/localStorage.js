@@ -1,4 +1,4 @@
-export function savePlantsFromLS(plants){
+export function savePlantsinLS(plants){
     //  save plants from plants.json
     localStorage.setItem("plants" , JSON.stringify(plants))
 }
@@ -23,13 +23,13 @@ else {
 
 // save the weather of the selected city in local stoarge
 
-export function saveWeatherCity(city){
+export function saveSelectedWeatherCity(city){
     localStorage.setItem("city" , city)
 
 }
 
 
-// get the last city (or null if nothing saved)
+// get the last city 
 export function getSavedLastSelectedWeatherCity() {
     return localStorage.getItem("city")
 }
