@@ -11,7 +11,7 @@
 
 
     
-<header class="flex items-center gap-3 bg-green-300 p-4 mb-4 rounded">
+<header class="flex flex-row justify-start items-center gap-3 bg-green-300 p-4 mb-4 rounded">
 
     <img src="./media/Logo.png"
          alt="FloraDesk logo"
@@ -56,11 +56,11 @@
 
 
 
-<!-- main section  -->
+<!-- main section 3 columns   -->
 
     <section class="grid md:grid-cols-3 gap-4">
 
-                                         <!-- left column (formul dajout et meteo)  -->
+                                         <!-- left column (formul dajout et meteo) 1colmn f resp and whennot  -->
         <div class="grid grid-cols-1 gap-4 h-fit">
 
             <!-- weather of cities -->
@@ -68,7 +68,7 @@
                 <h2 class="text-lg font-bold mb-2">Météo de la pépinière</h2>
 
 
-
+<!-- // weather form 2 column -->
 
                 <form id="weatherForm" class="grid grid-cols-2 gap-2">
                     <select id="citySelected" aria-label="Ville" class="p-2 rounded border">
@@ -96,7 +96,7 @@
 
 
 
-                                   <!-- form add et edit -->
+                                   <!-- form add et edit  1 colum-->
             <form id="plantAjoutFormulaire" novalidate class="bg-white p-4 rounded grid grid-cols-1 gap-2">
                 <h2 id="titreForm" class="text-lg font-bold">Ajouter une plante</h2>
 
@@ -156,7 +156,7 @@
 
 
                                            <!-- prix -->
-                <input id="price" type="number" step="0.01" aria-label="Prix en DH" placeholder="Prix unitaire (DH)" class="p-2 rounded border">
+                <input id="price" type="number" step="0.01" aria-label="Prix en DH" placeholder="Prix en (DH)" class="p-2 rounded border">
                 <p id="error-price" class="text-red-600 text-sm"></p>
 
                                               <!-- url de l'image (optionnel) -->
@@ -225,13 +225,13 @@
 
             <!-- cards (created by JS) -->
         <div id="plantsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-<div id="pagination" class="flex flex-wrap justify-center gap-2 mt-4"></div>        </section>
+        </section>
 
     </section>
 </main>
 
 
-
+ 
 
 
 

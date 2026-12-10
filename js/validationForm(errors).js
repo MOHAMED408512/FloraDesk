@@ -5,7 +5,7 @@
 
     let regexName=/^[A-Za-z][A-Za-z]/
     if (!regexName.test(informations.name)) {
-        errors.name = " Nouveau Nom invalide (2 à 40 lettres)"
+        errors.name = " Nouveau Nom invalide (2 lettre ou plus)"
     }
 
 
@@ -23,12 +23,12 @@
     }
 
     
-    if (!/^\d+$/.test(informations.quantity)) {
+    if (!/^[0-9]+$/.test(informations.quantity)) {
         errors.quantity = "Quantité : nombre entier, 0 ou plus"
     }
 
     
-    const regexPrice = /^\d+(\.\d{1,2})?$/
+    const regexPrice = /^[0-9]+(.[0-9]{1,2})?$/
     if (!regexPrice.test(informations.price) || Number(informations.price) <= 0) {
         errors.price = "Prix : nombre supérieur à 0 (exemple 45.5)"
     }

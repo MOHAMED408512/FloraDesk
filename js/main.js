@@ -16,6 +16,8 @@ let plantIDtWhenclickModifier = null
 
 
 
+
+
 //  charger the plants avec fonction start de localstorage
 
 const listMessage = document.getElementById("listMessage")
@@ -25,10 +27,9 @@ async function start(){
 
     // get savedPlants from localStorage
     try {
-const savedPlants =getSavedPlantsFromLS()
-      if (savedPlants !== null) {
-         allPlants = savedPlants
-
+const savedPlantsFromLS =getSavedPlantsFromLS()
+      if (savedPlantsFromLS !== null) {
+         allPlants = savedPlantsFromLS
 
 
         // if there are no saved plants in local storage get plants from plants.json
@@ -46,6 +47,8 @@ const savedPlants =getSavedPlantsFromLS()
     }
 
 }
+
+
 
 
 
@@ -197,8 +200,9 @@ function clearErrors() {
 
 //  ADD a new plant
 function addPlant(informations) {
+    // cree identif unique de new plant avec date.now converti en string
     informations.id = String(Date.now())
-    allPlants.unshift(informations)
+    allPlants.push(informations)
     alert("Plante ajoutee avec succes")
 
 
@@ -269,6 +273,7 @@ formDajoutModif.addEventListener("submit", (e) => {
         return 
     }
 
+    // 
     informations.quantity = Number(informations.quantity)
     informations.price = Number(informations.price)
 
